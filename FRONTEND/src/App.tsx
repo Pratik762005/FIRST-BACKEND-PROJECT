@@ -1,25 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
-  const [jokes, setJokes] = useState([])
+  const [message, setMessage] = useState([])
+
+useEffect(()=>{
+  fetch('/first_Page/message')
+    .then((response)=> response.json())
+    .then((data)=>{
+      console.log(data);
+      setMessage(data.message);
+    });
+}, []);
+
+
 
   return (
     <>
-
-
     <h1>this my first project</h1>
-
-
-
-   {
-    jokes.map((joke)=>{
-      <div key={joke}>
-          <h3></h3>
-
-      </div>
-    })
-   }
+    <h1>{message}</h1>
     </>
   )
 }
