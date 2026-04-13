@@ -3,10 +3,50 @@ import express from 'express';
 
 
 const app = express();
+app.use(express.json()); 
 
-app.get('/first_Page/message', (req, res) => {
-    res.json({ message: 'Hello from the backend!' });
+const user = {
+  email: "deshmukhpratik8500@gmail.com",
+  password: "123456",
+  id:'65'
+};
+
+
+
+app.get('/first_Page/Homepage', (req, res) => {
+    res.json({ message: 'Hello from the Homepage!' });
 });
+
+
+
+
+app.post('/first_Page/Loginpage', (req, res) => {
+                const { email, password } = req.body;
+
+                console.log("Received:", email, password);
+
+
+                if (!email || !password) {
+                    return res.json({ message: "Please fill all fields ⚠️" });
+                }
+
+                
+                if (email === user.email && password === user.password) {
+                    return res.send({ message: "Login successful ✅" , id:user.id});
+                } else {
+                    return res.send({ message: "Invalid email or password ❌" });
+                }
+});
+
+
+
+app.post('/first_Page/final',(req, res)=>{
+    const { id } = req.body;
+    if(id === user.id){
+        res.json({message:"you are currently on final page",email:user.email, password:user.password})
+    }
+    
+})
 
 app.listen(process.env.PORT, () => {
     console.log('Server is running on port 3000');
