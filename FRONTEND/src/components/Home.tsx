@@ -1,14 +1,17 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { setMessage } from '../Redux_Store/reducer';
 
 function Home() {
-     const [message, setMessage] = useState([])
+     const message =useSelector((state: any) => state.message)
+  const dispatch= useDispatch();
 
 useEffect(()=>{
   axios('/first_Page/Homepage')
     .then((response)=> {
-      setMessage(response.data.message) 
+      dispatch(setMessage(response.data.message)) 
 })
     
 }, []);

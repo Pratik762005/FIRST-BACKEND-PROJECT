@@ -1,9 +1,12 @@
 import axios from 'axios';
 import { useEffect, useState, type FormEvent } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { setMessage } from '../Redux_Store/reducer';
 
 function Login() {
-     const [message, setMessage] = useState('enter data')
+       const message =useSelector((state: any) => state.message)
+  const dispatch= useDispatch();
      const [email, setEmail] = useState('')
      const [password, setPassword] = useState('')
      const navigate = useNavigate()
@@ -13,17 +16,17 @@ const Submitted = async(e: FormEvent<HTMLFormElement>) => {
     axios.post('/first_Page/Loginpage', {email: email, password: password})
     .then((response)=>{
         if(response.data.message === "Please fill all fields ⚠️") {
-            setMessage(response.data.message )
+            dispatch(setMessage(response.data.message ))
         }
         else if(response.data.message === "Login successful ✅") {
-            setMessage(response.data.message )
+            dispatch(setMessage(response.data.message ))
             setTimeout(() => {
                  navigate(`/Final/${response.data.id}`)
             },3000);
            
         }
         else{
-            setMessage(response.data.message)
+            dispatch(setMessage(response.data.message))
         }
        
     })
