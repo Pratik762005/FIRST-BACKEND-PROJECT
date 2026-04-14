@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 // Counter Slice
-export const counterSlice = createSlice({
+const counterSlice = createSlice({
     name: "counter",
     initialState: 0,
     reducers: {
@@ -12,7 +12,7 @@ export const counterSlice = createSlice({
 });
 
 
-export const messageSlice = createSlice({
+const messageSlice = createSlice({
     name: "message",
     initialState: "you are on Home page",
     reducers: {

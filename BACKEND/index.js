@@ -16,6 +16,9 @@ const user = {
 app.get('/first_Page/Homepage', (req, res) => {
     res.json({ message: 'Hello from the Homepage!' });
 });
+app.get('/first_Page/Loginpage/greeting', (req, res) => {
+    res.json({ message: 'Hello from the Loginpage!' });
+});
 
 
 
