@@ -9,7 +9,7 @@ function Home() {
   const dispatch= useDispatch();
 
 useEffect(()=>{
-  axios('/first_Page/Homepage')
+  axios('https://first-backend-project-three.vercel.app/first_Page/Homepage')
     .then((response)=> {
       dispatch(setMessage(response.data.message)) 
 })

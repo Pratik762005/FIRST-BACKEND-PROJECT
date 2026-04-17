@@ -12,7 +12,7 @@ function Final() {
     const {id} = useParams();
 
 useEffect(()=>{
-  axios.post('/first_Page/final', {id:id})
+  axios.post('https://first-backend-project-three.vercel.app/first_Page/final', {id:id})
     .then((response)=> {
         console.log(response.data)
       dispatch(setMessage(response.data.message)) 
