@@ -11,7 +11,7 @@ function Login() {
      const [password, setPassword] = useState('')
      const navigate = useNavigate()
 
-const login_page_message=async(message: string)=> {
+const login_page_message=async()=> {
  axios.get('/first_Page/Loginpage/greeting')
  .then((response)=> {
       dispatch(setMessage(response.data.message)) 
@@ -19,7 +19,7 @@ const login_page_message=async(message: string)=> {
 }
 
 useEffect(()=>{
-    login_page_message(message)
+    login_page_message()
 }, []);
 
 const Submitted = async(e: FormEvent<HTMLFormElement>) => {

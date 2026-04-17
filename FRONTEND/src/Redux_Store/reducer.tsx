@@ -16,7 +16,9 @@ const messageSlice = createSlice({
     name: "message",
     initialState: "you are on Home page",
     reducers: {
-        setMessage: (state, action) => action.payload, 
+        setMessage: (_, action) =>{
+            return action.payload;
+        } , 
     },
 });
 
