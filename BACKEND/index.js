@@ -1,8 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 
 
 const app = express();
+app.use(cors());
 app.use(express.json()); 
 
 const user = {
@@ -51,6 +53,8 @@ app.post('/first_Page/final',(req, res)=>{
     
 })
 
-app.listen(process.env.PORT, () => {
-    console.log('Server is running on port 3000');
+    const port = process.env.PORT || 3000;
+ 
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
 });

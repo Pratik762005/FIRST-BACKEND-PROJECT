@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       // Directs any call starting with /api to the backend
-      '/first_Page': 'http://localhost:3000', 
+      '/first_Page': 'https://first-backend-project-three.vercel.app', 
     },
   },
   plugins: [react()],
