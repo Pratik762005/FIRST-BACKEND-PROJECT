@@ -9,12 +9,15 @@ function Home() {
   const dispatch= useDispatch();
 
 useEffect(()=>{
-  axios('https://first-backend-project-three.vercel.app/first_Page/Homepage')
+  axios.get('/first_Page/Homepage')
     .then((response)=> {
+      console.log(response.data.message)
       dispatch(setMessage(response.data.message)) 
 })
-    
-}, []);
+    .catch((error) => {
+      console.error('Failed to load homepage message:', error);
+    });
+}, [dispatch]);
   return (
     <>
     <div>{message}</div>
