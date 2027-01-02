@@ -1,8 +1,8 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { setMessage } from '../Redux_Store/reducer';
+import api from '../api';
 
 function Final() {
       const message =useSelector((state: any) => state.message)
@@ -12,7 +12,7 @@ function Final() {
     const {id} = useParams();
 
 useEffect(()=>{
-  axios.post('https://first-backend-project-three.vercel.app/first_Page/final', {id:id})
+  api.post('/first_Page/final', {id:id})
     .then((response)=> {
         console.log(response.data)
       dispatch(setMessage(response.data.message)) 

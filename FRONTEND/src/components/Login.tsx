@@ -1,8 +1,8 @@
-import axios from 'axios';
 import { useEffect, useState, type FormEvent } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { setMessage } from '../Redux_Store/reducer';
+import api from '../api';
 
 function Login() {
        const message =useSelector((state: any) => state.message)
@@ -12,7 +12,7 @@ function Login() {
      const navigate = useNavigate()
 
 const login_page_message=async()=> {
- axios.get('https://first-backend-project-three.vercel.app/first_Page/Loginpage/greeting')
+ api.get('/first_Page/Loginpage/greeting')
  .then((response)=> {
       dispatch(setMessage(response.data.message)) 
  })
@@ -24,7 +24,7 @@ useEffect(()=>{
 
 const Submitted = async(e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    axios.post('/first_Page/Loginpage', {email: email, password: password})
+    api.post('/first_Page/Loginpage', {email: email, password: password})
     .then((response)=>{
         if(response.data.message === "Please fill all fields ⚠️") {
             dispatch(setMessage(response.data.message ))
